@@ -1,0 +1,102 @@
+.bio {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 9%;
+  padding: 4vh 0;
+  --accent: #ffa899;
+}
+.bio figure {
+  position: relative;
+  transform: rotate(-6deg);
+  margin: 4% 0 0 5%;
+  padding: 4%;
+  background: #fff8eb;
+  color: #131019;
+  box-shadow:
+    0 28px 50px #0006,
+    22px 18px #8566ff;
+  transition: transform 0.6s;
+}
+.bio figure:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+.bio figure:before {
+  content: "";
+  position: absolute;
+  width: 38%;
+  height: 9%;
+  background: #ffbb9ccc;
+  top: -3%;
+  left: 31%;
+  transform: rotate(4deg);
+}
+.bio img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/4.5;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.bio figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: italic clamp(22px, 2.1vw, 34px) Georgia;
+  padding-top: 3%;
+}
+.bio figcaption span {
+  font: 1.6em var(--font-head);
+  color: #8251ed;
+}
+.bio p {
+  max-width: 58ch;
+  color: #d6cfdd;
+  font-size: clamp(16px, 1.27vw, 20px);
+}
+.chapters {
+  margin: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.chapters button {
+  background: none;
+  color: inherit;
+  border: 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 550 21px var(--font-head);
+  cursor: pointer;
+}
+.chapters button span {
+  margin-left: auto;
+}
+.chapters button[aria-expanded="true"],
+.bio a {
+  color: var(--accent);
+}
+.chapters p {
+  margin: 0 0 20px;
+  font-size: 16px;
+  animation: route-enter 0.5s;
+}
+.bio a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+@media (max-width: 820px) {
+  .bio {
+    grid-template-columns: 1fr;
+    gap: 58px;
+  }
+  .bio figure {
+    width: min(70%, 340px);
+    margin: auto;
+  }
+}
