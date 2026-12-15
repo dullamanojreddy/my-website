@@ -1,0 +1,154 @@
+.gallery {
+  --accent: #92f4dd;
+}
+.gallery header,
+.arrows,
+.gallery a,
+.archive button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.arrows {
+  font: 14px monospace;
+}
+.arrows button {
+  display: grid;
+  place-items: center;
+  background: none;
+  border-radius: 50%;
+  color: white;
+  border: 1px solid var(--line);
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  font-size: 21px;
+}
+.arrows button:hover {
+  background: var(--accent);
+  color: #111;
+}
+.feature {
+  display: grid;
+  grid-template-columns: 50% 1fr;
+  align-items: center;
+  gap: 5%;
+  animation: route-enter 0.6s;
+}
+.feature h2 {
+  font-size: clamp(32px, 4.5vw, 76px);
+  margin: 12px 0;
+}
+.gallery p {
+  max-width: 62ch;
+  color: #c9c3d7;
+  line-height: 1.7;
+  font-size: 17px;
+}
+.gallery a {
+  display: inline-flex;
+  color: var(--accent);
+  text-decoration: none;
+  margin: 24px 0 0;
+  font-weight: 700;
+}
+.gallery a:hover {
+  text-decoration: underline;
+}
+.project-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.32;
+  background:
+    radial-gradient(
+      circle at 50% 55%,
+      color-mix(in srgb, var(--accent) 55%, #110f22),
+      transparent 70%
+    ),
+    #171426;
+  perspective: 1000px;
+}
+.project-art:before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background:
+    repeating-linear-gradient(90deg, #fff2 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(#fff2 0 1px, transparent 1px 40px);
+  transform: rotateX(60deg) rotateZ(42deg);
+  mask-image: radial-gradient(black, transparent 55%);
+}
+.archive {
+  padding: 45px 0;
+}
+.archive h2 {
+  font-size: 34px;
+  margin: 0;
+}
+.archive header {
+  margin-bottom: 24px;
+}
+.archive input {
+  border: 1px solid var(--line);
+  color: white;
+  font: inherit;
+  border-radius: 30px;
+  background: #fff1;
+  padding: 12px 18px;
+  max-width: 100%;
+}
+.archive button {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  color: white;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  list-style: none;
+  font: 550 clamp(18px, 2vw, 30px) var(--font-head);
+  flex-wrap: nowrap;
+}
+.archive button svg {
+  flex: none;
+  transition: 0.25s;
+}
+.archive button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.archive button[aria-pressed="true"] svg {
+  transform: rotate(45deg);
+}
+.archive a {
+  margin: 0;
+}
+@media (max-width: 840px) {
+  .feature {
+    display: block;
+  }
+  .project-art {
+    margin-bottom: 24px;
+    max-height: 360px;
+  }
+
+  .gallery h1 {
+    margin-bottom: 0;
+  }
+  .arrows button {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.project-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

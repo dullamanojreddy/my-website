@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect } from "react";
+import { Component, lazy, Suspense, useLayoutEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import LoadingSpinner from "./components/LoadingSpinner";
@@ -60,9 +60,19 @@ class ErrorBoundary extends Component {
   }
 }
 
+const titles = {
+  "/": "Manoj Reddy — Full Stack in 3D",
+  "/about": "Behind the Code · Manoj Reddy",
+  "/skills": "Developer Toolkit · Manoj Reddy",
+  "/projects": "3D Project Gallery · Manoj Reddy",
+  "/certifications": "Credentials · Manoj Reddy",
+  "/contact": "Let’s Build · Manoj Reddy",
+};
+
 function App() {
   const location = useLocation();
-  useEffect(() => {
+  useLayoutEffect(() => {
+    document.title = titles[location.pathname] || titles["/"];
     window.scrollTo(0, 0);
   }, [location.pathname]);
   return (
