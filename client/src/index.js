@@ -1,3 +1,4 @@
+import { watchDeployment } from "./services/liveUpdates";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter } from "react-router-dom";
@@ -12,5 +13,7 @@ root.render(
     <HashRouter>
       <App />
     </HashRouter>
-  </React.StrictMode>
+  </React.StrictMode>,
 );
+
+if (process.env.NODE_ENV === "production") watchDeployment();
