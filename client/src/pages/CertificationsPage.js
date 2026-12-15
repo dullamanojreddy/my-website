@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { FiExternalLink, FiX } from "react-icons/fi";
 import { Code2, Network, ScrollText, ShieldCheck } from "lucide-react";
-import LoadingSpinner from "../components/LoadingSpinner";
+import initial from "../data/portfolio.json";
 import { getCertifications } from "../services/api";
 
 const getCertificateVisual = (title = "") => {
@@ -23,41 +23,40 @@ const getCertificateVisual = (title = "") => {
 };
 
 function CertificationsPage() {
-  const [certifications, setCertifications] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [certifications, setCertifications] = useState(initial.certifications);
+
   const [activeCertificate, setActiveCertificate] = useState(null);
 
   useEffect(() => {
     const loadCertifications = async () => {
       try {
         const response = await getCertifications();
-        setCertifications(response.data.data);
+        if (response.data.data?.length) setCertifications(response.data.data);
       } catch {
         // Keep rendering gracefully if the API is temporarily unavailable.
-      } finally {
-        setLoading(false);
       }
     };
 
     loadCertifications();
   }, []);
 
-  if (loading) {
-    return <LoadingSpinner label="Loading certifications..." />;
-  }
-
   return (
     <section className="page-wrap">
       <div className="page-top">
         <h2>Certifications</h2>
-        <p className="muted-text">Verified learning milestones and technical depth.</p>
+        <p className="muted-text">
+          Verified learning milestones and technical depth.
+        </p>
       </div>
       <div className="cert-grid">
         {certifications.map((certification) => {
           const visual = getCertificateVisual(certification.title);
 
           return (
-            <article className="card-surface cert-card" key={certification.title}>
+            <article
+              className="card-surface cert-card"
+              key={certification.title}
+            >
               <div className="cert-visual">
                 <visual.Icon
                   className={`cert-icon cert-icon--${visual.tone}`}
@@ -81,8 +80,14 @@ function CertificationsPage() {
       </div>
 
       {activeCertificate && (
-        <div className="modal-backdrop" onClick={() => setActiveCertificate(null)}>
-          <div className="modal-card" onClick={(event) => event.stopPropagation()}>
+        <div
+          className="modal-backdrop"
+          onClick={() => setActiveCertificate(null)}
+        >
+          <div
+            className="modal-card"
+            onClick={(event) => event.stopPropagation()}
+          >
             <div className="modal-top">
               <div>
                 <h3>{activeCertificate.title}</h3>
@@ -99,7 +104,11 @@ function CertificationsPage() {
             </div>
             <iframe
               title={activeCertificate.title}
-              src={activeCertificate.certificatePath}
+              src={
+                activeCertificate.certificatePath.startsWith("/")
+                  ? process.env.PUBLIC_URL + activeCertificate.certificatePath
+                  : activeCertificate.certificatePath
+              }
             />
           </div>
         </div>

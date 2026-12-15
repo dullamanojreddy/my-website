@@ -1,0 +1,40 @@
+{
+  "profile": {
+    "name": "Dulla Manoj Reddy",
+    "role": "Full Stack Developer",
+    "tagline": "I build responsive, user-first web applications with modern stacks.",
+    "email": "dullamanojreddy@gmail.com",
+    "mobile": "9966007804",
+    "about": [
+      "I am a passionate Full Stack Developer currently pursuing my B.E. in Information Technology in Vasavi College of Engineering.",
+      "I enjoy solving real-world problems through code and continuously improving my technical skills.",
+      "I am highly interested in web development, data structures, and building efficient applications.",
+      "I am a quick learner and always eager to explore new technologies and frameworks."
+    ],
+    "photoPath": "/assets/myphoto.jpg"
+  },
+  "certifications": [
+    {
+      "title": "Programming in Modern C++",
+      "issuer": "NPTEL",
+      "score": "67%",
+      "status": "Completed",
+      "certificatePath": "/assets/certificate-Programming in Modern C++.pdf"
+    },
+    {
+      "title": "CCNA Introduction to Networks",
+      "issuer": "Cisco Networking Academy",
+      "score": "",
+      "status": "Completed",
+      "certificatePath": "/assets/CCNA Introduction to Networks.pdf"
+    },
+    {
+      "title": "Cybersecurity Essentials",
+      "issuer": "Cisco Networking Academy",
+      "score": "",
+      "status": "Completed",
+      "certificatePath": "/assets/cybersecurity essentials.pdf"
+    }
+  ],
+  "skillCount": 5
+}
