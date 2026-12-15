@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import "./certificates.css";
+import { useRef, useEffect, useState } from "react";
 import { FiExternalLink, FiX } from "react-icons/fi";
 import { Code2, Network, ScrollText, ShieldCheck } from "lucide-react";
 import initial from "../data/portfolio.json";
@@ -25,7 +26,8 @@ const getCertificateVisual = (title = "") => {
 function CertificationsPage() {
   const [certifications, setCertifications] = useState(initial.certifications);
 
-  const [activeCertificate, setActiveCertificate] = useState(null);
+  const [selected, choose] = useState(0);
+  const dialog = useRef(null);
 
   useEffect(() => {
     const loadCertifications = async () => {
@@ -40,81 +42,76 @@ function CertificationsPage() {
     loadCertifications();
   }, []);
 
+  const cert = certifications[selected] || certifications[0];
+  const { Icon, label } = getCertificateVisual(cert.title);
+  const src = cert.certificatePath.startsWith("/")
+    ? process.env.PUBLIC_URL + cert.certificatePath
+    : cert.certificatePath;
+  const [open, setOpen] = useState(false);
   return (
-    <section className="page-wrap">
-      <div className="page-top">
-        <h2>Certifications</h2>
-        <p className="muted-text">
-          Verified learning milestones and technical depth.
-        </p>
-      </div>
-      <div className="cert-grid">
-        {certifications.map((certification) => {
-          const visual = getCertificateVisual(certification.title);
-
-          return (
-            <article
-              className="card-surface cert-card"
-              key={certification.title}
-            >
-              <div className="cert-visual">
-                <visual.Icon
-                  className={`cert-icon cert-icon--${visual.tone}`}
-                  aria-hidden="true"
-                />
-                <span className="cert-caption">{visual.label}</span>
-              </div>
-              <h3>{certification.title}</h3>
-              <p className="muted-text">{certification.issuer}</p>
-              <span className="badge distinction">{certification.status}</span>
-              <p className="score">Score: {certification.score || "N/A"}</p>
-              <button
-                className="btn primary"
-                onClick={() => setActiveCertificate(certification)}
-              >
-                View Certificate <FiExternalLink />
-              </button>
-            </article>
-          );
-        })}
-      </div>
-
-      {activeCertificate && (
-        <div
-          className="modal-backdrop"
-          onClick={() => setActiveCertificate(null)}
-        >
-          <div
-            className="modal-card"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="modal-top">
-              <div>
-                <h3>{activeCertificate.title}</h3>
-                <p className="muted-text">{activeCertificate.issuer}</p>
-              </div>
-              <button
-                className="close-btn"
-                type="button"
-                aria-label="Close modal"
-                onClick={() => setActiveCertificate(null)}
-              >
-                <FiX />
-              </button>
-            </div>
-            <iframe
-              title={activeCertificate.title}
-              src={
-                activeCertificate.certificatePath.startsWith("/")
-                  ? process.env.PUBLIC_URL + activeCertificate.certificatePath
-                  : activeCertificate.certificatePath
-              }
-            />
+    <section className="page-wrap credentials">
+      <header>
+        <small className="kicker">04 / Certifications</small>
+        <h1>
+          My <em>credentials.</em>
+        </h1>
+      </header>
+      <div className="wallet">
+        <div className="pass" key={cert.title}>
+          <div className="seal">
+            <Icon />
           </div>
+          <small>{label}</small>
+          <h2>{cert.title}</h2>
+          <p>{cert.issuer}</p>
+          <footer>
+            {cert.status} {cert.score && " · " + cert.score}
+            <button
+              onClick={() => {
+                setOpen(true);
+                dialog.current.showModal();
+              }}
+            >
+              View PDF <FiExternalLink />
+            </button>
+          </footer>
         </div>
-      )}
+        <div className="issuers">
+          {certifications.map((c, i) => (
+            <button
+              key={c.title}
+              aria-pressed={c === cert}
+              onClick={() => choose(i)}
+            >
+              <small>0{i + 1}</small>
+              <span>
+                {c.title}
+                <small>{c.issuer}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <dialog
+        ref={dialog}
+        onClose={() => setOpen(false)}
+        aria-label={cert.title}
+      >
+        <header>
+          <a href={src} target="_blank" rel="noreferrer">
+            Open PDF in new tab <FiExternalLink />
+          </a>
+          <button
+            className="close-btn"
+            aria-label="Close certificate"
+            onClick={() => dialog.current.close()}
+          >
+            <FiX />
+          </button>
+        </header>
+        {open && <iframe src={src} title={cert.title} />}
+      </dialog>
     </section>
   );
 }
-
 export default CertificationsPage;

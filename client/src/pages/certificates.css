@@ -1,0 +1,160 @@
+.credentials {
+  --accent: #ffce87;
+}
+.wallet {
+  display: grid;
+  grid-template-columns: 54% 1fr;
+  gap: 7%;
+  align-items: center;
+  padding: 4vh 0;
+}
+.pass {
+  position: relative;
+  padding: 8% 7% 5%;
+  border-radius: 26px;
+  background:
+    repeating-radial-gradient(
+      ellipse at 105% 0%,
+      #60370822 1px,
+      transparent 2px 7px
+    ),
+    linear-gradient(130deg, #fff0cd, #ebb773 48%, #fff1c2 72%, #f4ad6b);
+  color: #332210;
+  box-shadow:
+    0 8px #916139,
+    0 15px #3e2821,
+    0 24px 65px #ffab5222;
+  transform: perspective(1150px) rotateY(8deg) rotate(-3deg);
+  animation: pass-in 0.54s ease-out;
+  transition: transform 0.5s;
+}
+.pass:hover {
+  transform: rotate(0);
+}
+@keyframes pass-in {
+  from {
+    opacity: 0;
+    transform: perspective(1150px) rotateY(60deg);
+  }
+}
+.pass small {
+  text-transform: uppercase;
+  font: 600 13px monospace;
+  letter-spacing: 0.12em;
+}
+.pass h2 {
+  font: 600 clamp(26px, 3.2vw, 54px)/1.02 var(--font-head);
+  color: #211809;
+  margin: 36px 0 0;
+  max-width: 76%;
+}
+.pass p {
+  font-weight: 600;
+}
+.seal {
+  position: absolute;
+  right: 6%;
+  top: 10%;
+  width: 20%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffdc8d 0 5deg, #ba713a 5deg 10deg);
+  box-shadow: 0 5px 12px #6d401844;
+}
+.seal svg {
+  width: 82%;
+  height: 82%;
+  background: #ffeab2;
+  border-radius: 50%;
+  padding: 16%;
+}
+.pass footer,
+.credentials dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pass footer {
+  border-top: 2px dashed #41271366;
+  padding-top: 24px;
+  margin-top: 9%;
+  font-weight: 650;
+}
+.pass button {
+  border-radius: 50px;
+  background: #271c17;
+  color: white;
+  padding: 14px 22px;
+  border: 0;
+  cursor: pointer;
+  font: 600 15px var(--font-body);
+}
+.issuers button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--line);
+  color: #d0cbd8;
+  text-align: left;
+  padding: 26px 0;
+  cursor: pointer;
+  font: 550 clamp(19px, 1.9vw, 30px) var(--font-head);
+  transition: 0.25s;
+}
+.issuers button[aria-pressed="true"],
+.issuers button:hover {
+  padding-left: 12px;
+  color: var(--accent);
+}
+.issuers small {
+  display: block;
+  font: 14px var(--font-body);
+  margin-top: 6px;
+}
+.credentials dialog {
+  width: min(95vw, 960px);
+  max-height: 93dvh;
+  background: #191624;
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.credentials dialog::backdrop {
+  background: #05030ceb;
+}
+.credentials iframe {
+  margin-top: 14px;
+  border: 0;
+  width: 100%;
+  height: 72dvh;
+}
+@media (max-width: 850px) {
+  .wallet {
+    display: block;
+    padding-top: 0;
+  }
+  .pass {
+    margin: 10px auto 44px;
+    max-width: 540px;
+    transform: none;
+  }
+  .pass small {
+    font-size: 11px;
+  }
+  .pass footer {
+    font-size: 13px;
+  }
+  .pass button {
+    padding: 11px 16px;
+  }
+  .credentials h1 {
+    font-size: clamp(36px, 11vw, 72px);
+  }
+}

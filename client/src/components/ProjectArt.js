@@ -1,40 +1,16 @@
-import {
-  FiCode,
-  FiCreditCard,
-  FiShield,
-  FiCommand,
-  FiLink,
-  FiShare2,
-  FiSun,
-  FiCloud,
-  FiHeart,
-  FiBookOpen,
-  FiMonitor,
-  FiFileText,
-  FiPackage,
-  FiCpu,
-} from "react-icons/fi";
-const symbols = {
-  AI: FiCode,
-  Banking: FiCreditCard,
-  Bastion: FiShield,
-  Binary: FiCommand,
-  Distributed: FiLink,
-  Dynamic: FiShare2,
-  KisanSetu: FiSun,
-  Mana: FiCloud,
-  MediReminder: FiHeart,
-  NyayAI: FiBookOpen,
-  Personal: FiMonitor,
-  Result: FiFileText,
-  Smart: FiPackage,
-  Sutra: FiCpu,
-};
-export default function ProjectArt({ title }) {
-  const Icon = symbols[title.split(" ")[0]] || FiCode;
+import { FiShield, FiBookOpen, FiHeart } from "react-icons/fi";
+const icons = [FiShield, FiBookOpen, FiHeart];
+export default function ProjectArt({ index }) {
+  const Icon = icons[index];
   return (
-    <div className="project-image-shell" aria-hidden="true">
-      <Icon />
+    <div className="project-art" aria-hidden="true">
+      <div className="chip">
+        {[0, 1, 2, 3].map((n) => (
+          <div key={n} style={{ "--z": n }}>
+            {n === 3 ? <Icon /> : null}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
