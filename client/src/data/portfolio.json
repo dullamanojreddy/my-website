@@ -1,17 +1,7 @@
 {
   "profile": {
     "name": "Dulla Manoj Reddy",
-    "role": "Full Stack Developer",
-    "tagline": "I build responsive, user-first web applications with modern stacks.",
-    "email": "dullamanojreddy@gmail.com",
-    "mobile": "9966007804",
-    "about": [
-      "I am a passionate Full Stack Developer currently pursuing my B.E. in Information Technology in Vasavi College of Engineering.",
-      "I enjoy solving real-world problems through code and continuously improving my technical skills.",
-      "I am highly interested in web development, data structures, and building efficient applications.",
-      "I am a quick learner and always eager to explore new technologies and frameworks."
-    ],
-    "photoPath": "/assets/myphoto.jpg"
+    "email": "dullamanojreddy@gmail.com"
   },
   "certifications": [
     {
@@ -34,7 +24,12 @@
       "score": "",
       "status": "Completed",
       "certificatePath": "/assets/cybersecurity essentials.pdf"
+    },
+    {
+      "title": "Databases for Developers: Foundations",
+      "issuer": "Oracle Dev Gym",
+      "score": "91%",
+      "status": "Certificate of Excellence"
     }
-  ],
-  "skillCount": 5
+  ]
 }

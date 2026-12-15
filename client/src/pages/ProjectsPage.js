@@ -1,42 +1,16 @@
 import ProjectArt from "../components/ProjectArt";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./projects.css";
 import { FiGithub, FiArrowRight, FiArrowLeft, FiPlus } from "react-icons/fi";
 
-import { getProjects } from "../services/api";
 import { gallery } from "../data/gallery";
 import { useSearchParams } from "react-router-dom";
 
 function ProjectsPage() {
   const [params, change] = useSearchParams();
   const [text, search] = useState("");
-  const [extras, add] = useState([]);
-  useEffect(() => {
-    getProjects()
-      .then(({ data }) => {
-        if (Array.isArray(data.data))
-          add(
-            data.data
-              .filter(
-                (p) =>
-                  !gallery.some(
-                    (g) =>
-                      g.title === p.title ||
-                      g.githubUrl === p.githubUrl ||
-                      g.title.split(" ")[0] === p.title.split(" ")[0],
-                  ) && p.githubUrl,
-              )
-              .map((p) => ({
-                ...p,
-                tint: "#baaaff",
-                model: "Graduation cap",
-                label: "Software",
-              })),
-          );
-      })
-      .catch(() => {});
-  }, []);
-  const projects = [...gallery, ...extras];
+  // Only publish curated projects with a reviewed description and model.
+  const projects = gallery;
   const index = projects[Number(params.get("item")) - 1]
     ? Number(params.get("item")) - 1
     : 0;

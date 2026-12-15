@@ -1,13 +1,21 @@
 import "./certificates.css";
 import { useRef, useEffect, useState } from "react";
 import { FiExternalLink, FiX } from "react-icons/fi";
-import { Code2, Network, ScrollText, ShieldCheck } from "lucide-react";
+import {
+  Code2,
+  Database,
+  Network,
+  ScrollText,
+  ShieldCheck,
+} from "lucide-react";
 import initial from "../data/portfolio.json";
 import { getCertifications } from "../services/api";
 
 const getCertificateVisual = (title = "") => {
   const normalizedTitle = title.toLowerCase();
 
+  if (normalizedTitle.includes("database"))
+    return { Icon: Database, label: "Databases" };
   if (normalizedTitle.includes("cyber")) {
     return { Icon: ShieldCheck, label: "Cybersecurity", tone: "cyber" };
   }
@@ -33,7 +41,18 @@ function CertificationsPage() {
     const loadCertifications = async () => {
       try {
         const response = await getCertifications();
-        if (response.data.data?.length) setCertifications(response.data.data);
+        if (response.data.data?.length)
+          setCertifications([
+            ...response.data.data,
+            ...initial.certifications.filter(
+              (c) =>
+                !response.data.data.some(
+                  (item) =>
+                    item.title === c.title ||
+                    (item.issuer === c.issuer && c.issuer === "Oracle Dev Gym"),
+                ),
+            ),
+          ]);
       } catch {
         // Keep rendering gracefully if the API is temporarily unavailable.
       }
@@ -44,7 +63,7 @@ function CertificationsPage() {
 
   const cert = certifications[selected] || certifications[0];
   const { Icon, label } = getCertificateVisual(cert.title);
-  const src = cert.certificatePath.startsWith("/")
+  const src = cert.certificatePath?.startsWith("/")
     ? process.env.PUBLIC_URL + cert.certificatePath
     : cert.certificatePath;
   const [open, setOpen] = useState(false);
@@ -66,14 +85,16 @@ function CertificationsPage() {
           <p>{cert.issuer}</p>
           <footer>
             {cert.status} {cert.score && " · " + cert.score}
-            <button
-              onClick={() => {
-                setOpen(true);
-                dialog.current.showModal();
-              }}
-            >
-              View PDF <FiExternalLink />
-            </button>
+            {src && (
+              <button
+                onClick={() => {
+                  setOpen(true);
+                  dialog.current.showModal();
+                }}
+              >
+                View PDF <FiExternalLink />
+              </button>
+            )}
           </footer>
         </div>
         <div className="issuers">

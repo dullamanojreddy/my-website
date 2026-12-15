@@ -78,7 +78,9 @@
 .bio a {
   color: var(--accent);
 }
-.chapters p {
+.chapter-copy {
+  color: #d6cfdd;
+  line-height: 1.6;
   margin: 0 0 20px;
   font-size: 16px;
   animation: route-enter 0.5s;
@@ -99,4 +101,19 @@
     width: min(70%, 340px);
     margin: auto;
   }
+}
+
+.awards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.awards b {
+  display: block;
+  color: #fff3ed;
+  font-size: 16px;
+}
+.awards li {
+  font-size: 15px;
 }
