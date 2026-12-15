@@ -148,9 +148,7 @@ html:has(.home-intro[open]) {
     padding: 4px;
     gap: 4px;
   }
-  .baseline .quote-next svg {
-    display: none;
-  }
+
   .baseline .networks {
     gap: 12px;
   }

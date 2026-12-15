@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FiSmartphone } from "react-icons/fi";
+import { FiSmartphone, FiAlertCircle } from "react-icons/fi";
 
 export default function TiltButton({ view }) {
   const [status, setStatus] = useState("off");
@@ -52,13 +52,19 @@ export default function TiltButton({ view }) {
     }
   }
   return (
-    <button className="tilt" aria-pressed={status === "on"} onClick={toggle}>
-      <FiSmartphone />
-      {status === "unavailable"
-        ? "Tilt unavailable"
-        : status === "on"
-          ? "Tilt on"
-          : "Enable tilt"}
+    <button
+      className="tilt"
+      aria-label={
+        status === "unavailable"
+          ? "Tilt unavailable. Retry"
+          : status === "on"
+            ? "Disable tilt"
+            : "Enable tilt"
+      }
+      aria-pressed={status === "on"}
+      onClick={toggle}
+    >
+      {status === "unavailable" ? <FiAlertCircle /> : <FiSmartphone />}
     </button>
   );
 }

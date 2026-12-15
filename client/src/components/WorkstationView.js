@@ -65,11 +65,7 @@ export default function Workstation({ projects }) {
             <Link to={"/projects?item=" + index}>
               {project.title.split(" - ")[0]} <FiArrowUpRight />
             </Link>
-          ) : live ? (
-            "Drag to rotate · Tap to explore"
-          ) : (
-            "Explore projects"
-          )}
+          ) : null}
         </span>
         <button
           aria-label="Next project"

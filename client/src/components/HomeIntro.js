@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowRight, FiMessageSquare } from "react-icons/fi";
 import "./homeIntro.css";
 
 const quotes = [
@@ -79,8 +79,8 @@ export default function HomeIntro() {
 
   return (
     <>
-      <button className="quote-next" onClick={replay}>
-        Next quote <FiArrowRight />
+      <button className="quote-next" aria-label="Next quote" onClick={replay}>
+        <FiMessageSquare aria-hidden="true" />
       </button>
       <dialog
         ref={dialog}

@@ -637,12 +637,7 @@ body {
 .project-art canvas:active {
   cursor: grabbing;
 }
-.project-art small {
-  position: absolute;
-  bottom: 5%;
-  font: 12px monospace;
-  pointer-events: none;
-}
+
 .project-art > svg {
   font-size: 80px;
   color: var(--accent);
@@ -711,11 +706,7 @@ body {
 .intro h1 {
   letter-spacing: -0.058em;
 }
-.project-art small {
-  font-size: 14px;
-  color: white;
-  text-shadow: 0 1px 4px #080717;
-}
+
 .page-wrap .tech-row span {
   font-size: 14px;
 }
@@ -735,4 +726,34 @@ body {
   .page-wrap .tech-row span {
     font-size: 13px;
   }
+}
+
+.artControls span:empty {
+  display: none;
+}
+.baseline > button,
+.folio button.tilt {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.cover .baseline > button svg,
+.folio button.tilt svg,
+.project-art button.tilt svg {
+  font-size: 19px;
+}
+.project-art button.tilt {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+button.tilt[aria-pressed="true"] {
+  background: #12423b;
+  border-color: #8fffd2;
 }

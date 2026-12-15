@@ -65,6 +65,7 @@ export default function HomePage() {
           </div>
           <HomeIntro />
           <button
+            aria-label="Scroll to selected work"
             onClick={() =>
               document.querySelector(".worklist").scrollIntoView({
                 behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -74,7 +75,7 @@ export default function HomePage() {
               })
             }
           >
-            Scroll to explore <FiArrowDown />
+            <FiArrowDown aria-hidden="true" />
           </button>
         </div>
       </section>

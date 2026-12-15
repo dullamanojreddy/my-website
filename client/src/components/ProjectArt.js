@@ -52,12 +52,7 @@ export default function ProjectArt({ project }) {
         tabIndex={live ? 0 : -1}
         aria-label={project.model + ". Drag or use arrow keys to rotate."}
       />
-      {live && (
-        <>
-          <small>Drag to rotate</small>
-          <TiltButton view={instance} />
-        </>
-      )}
+      {live && <TiltButton view={instance} />}
     </div>
   );
 }
