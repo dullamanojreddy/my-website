@@ -1,12 +1,15 @@
+import { gallery } from "../data/gallery";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 function display(index) {
   const canvas = document.createElement("canvas");
-  canvas.width = 800;
-  canvas.height = 560;
+  canvas.width = 1600;
+  canvas.height = 1120;
   const c = canvas.getContext("2d");
-  const color = ["#8950ff", "#00ac98", "#467aff", "#ef659c"][index];
+  c.scale(2, 2);
+  const item = gallery[index - 1];
+  const color = item?.tint || "#8950ff";
   const sky = c.createLinearGradient(0, 0, 0, 540);
   sky.addColorStop(0, "#120f30");
   sky.addColorStop(0.65, color);
@@ -40,25 +43,19 @@ function display(index) {
   c.fillStyle = "white";
   c.textAlign = "center";
   c.shadowColor = "#ffffffaa";
-  c.shadowBlur = 12;
+  c.shadowBlur = 6;
   c.font = "bold 30px monospace";
   c.fillText("M A N O J   /   O S", 400, 72);
-  c.font = "bold 96px monospace";
-  c.fillText(
-    ["Hello, world", "Bastion", "NyayAI", "MediReminder"][index],
-    400,
-    244,
-  );
+  const title = item?.title.split(" - ")[0] || "Hello, world";
+  c.font =
+    "bold " + Math.min(96, Math.floor(1210 / title.length)) + "px monospace";
+  c.fillText(title, 400, 244, 746);
   c.font = "bold 36px monospace";
   c.fillText(
-    [
-      "> run projects_",
-      "> LLM security_",
-      "> AI courtroom_",
-      "> care scheduler_",
-    ][index],
+    "> " + (item?.label.split(" · ")[0] || "run projects") + "_",
     400,
     324,
+    720,
   );
   c.shadowBlur = 0;
   c.fillStyle = "#0d082b26";
@@ -205,13 +202,15 @@ export function mount(canvas, next) {
     turn = 0,
     tilt = 0,
     drag,
-    scroll = 0;
+    scroll = 0,
+    gx = 0,
+    gy = 0;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   rig.rotation.set(0.28, reduced ? -0.46 : -1.25, 0);
   function draw() {
     frame = 0;
-    const a = 0.28 + tilt,
-      b = -0.46 + turn + scroll;
+    const a = 0.28 + tilt + gy,
+      b = -0.46 + turn + scroll + gx;
     rig.rotation.x += (a - rig.rotation.x) * (reduced ? 1 : 0.13);
     rig.rotation.y += (b - rig.rotation.y) * (reduced ? 1 : 0.13);
     renderer.render(scene, camera);
@@ -224,7 +223,7 @@ export function mount(canvas, next) {
   const resize = new ResizeObserver(() => {
     const size = canvas.clientWidth;
     if (!size) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, 1450 / size));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, 1900 / size));
     renderer.setSize(size, size, false);
     request();
   });
@@ -275,6 +274,11 @@ export function mount(canvas, next) {
     }
   };
   return {
+    tilt(x, y) {
+      gx = x;
+      gy = y * 0.55;
+      request();
+    },
     show(i) {
       screen.material.map.dispose();
       screen.material.map = display(i);

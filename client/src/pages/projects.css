@@ -1,16 +1,10 @@
 .gallery {
   --accent: #92f4dd;
 }
-.gallery[data-slide="1"] {
-  --accent: #a1afff;
-}
-.gallery[data-slide="2"] {
-  --accent: #ffabbf;
-}
 .gallery header,
 .arrows,
 .gallery a,
-.archive summary {
+.archive button {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -89,42 +83,6 @@
   transform: rotateX(60deg) rotateZ(42deg);
   mask-image: radial-gradient(black, transparent 55%);
 }
-.chip {
-  width: 42%;
-  aspect-ratio: 1;
-  transform-style: preserve-3d;
-  transform: rotateX(57deg) rotateZ(-36deg);
-  transition: transform 0.7s;
-}
-.project-art:hover .chip {
-  transform: rotateX(42deg) rotateZ(-12deg);
-}
-.chip > div {
-  position: absolute;
-  inset: 0;
-  border: 2px solid #fffd;
-  border-radius: 19%;
-  display: grid;
-  place-items: center;
-  transform: translateZ(calc((var(--z) - 1.5) * clamp(22px, 3.4vw, 52px)));
-  box-shadow:
-    0 6px var(--accent),
-    0 18px 42px #09092288,
-    inset 0 0 35px var(--accent);
-  background: linear-gradient(145deg, var(--accent), #282044cc 55%, #ffffff42);
-  animation: assemble 0.85s ease-out;
-}
-.chip svg {
-  width: 56%;
-  height: 56%;
-  color: white;
-  filter: drop-shadow(0 2px 8px var(--accent));
-}
-@keyframes assemble {
-  from {
-    transform: translateZ(0) rotate(25deg);
-  }
-}
 .archive {
   padding: 45px 0;
 }
@@ -144,24 +102,27 @@
   padding: 12px 18px;
   max-width: 100%;
 }
-.archive details {
+.archive button {
+  background: none;
+  border: 0;
   border-top: 1px solid var(--line);
-  padding: 22px 0;
-}
-.archive summary {
+  padding: 20px 0;
+  color: white;
+  width: 100%;
+  text-align: left;
   cursor: pointer;
   list-style: none;
   font: 550 clamp(18px, 2vw, 30px) var(--font-head);
   flex-wrap: nowrap;
 }
-.archive summary svg {
+.archive button svg {
   flex: none;
   transition: 0.25s;
 }
-.archive details[open] summary {
+.archive button[aria-pressed="true"] {
   color: var(--accent);
 }
-.archive details[open] svg {
+.archive button[aria-pressed="true"] svg {
   transform: rotate(45deg);
 }
 .archive a {
@@ -175,9 +136,7 @@
     margin-bottom: 24px;
     max-height: 360px;
   }
-  .chip {
-    max-width: 210px;
-  }
+
   .gallery h1 {
     margin-bottom: 0;
   }
@@ -185,4 +144,11 @@
     width: 42px;
     height: 42px;
   }
+}
+
+.project-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }

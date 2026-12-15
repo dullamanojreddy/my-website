@@ -4,80 +4,83 @@ import "./projects.css";
 import { FiGithub, FiArrowRight, FiArrowLeft, FiPlus } from "react-icons/fi";
 
 import { getProjects } from "../services/api";
-import { INITIAL_PROJECTS } from "../data/projectsData";
+import { gallery } from "../data/gallery";
+import { useSearchParams } from "react-router-dom";
 
 function ProjectsPage() {
-  const [projects, setProjects] = useState(INITIAL_PROJECTS);
-
-  useEffect(() => {
-    const loadProjects = async () => {
-      try {
-        const response = await getProjects();
-        if (
-          response.data?.data &&
-          response.data.data.length >= INITIAL_PROJECTS.length
-        ) {
-          setProjects(response.data.data);
-        }
-      } catch {
-        // Fallback to INITIAL_PROJECTS
-      }
-    };
-
-    loadProjects();
-  }, []);
-
-  const [index, set] = useState(0);
+  const [params, change] = useSearchParams();
   const [text, search] = useState("");
-  const featured = ["Bastion", "NyayAI", "MediReminder"].map((n) =>
-    INITIAL_PROJECTS.find((p) => p.title.startsWith(n)),
-  );
-  const current = featured[index];
-  const archive = projects.filter(
-    (p) =>
-      !featured.some((f) => f.githubUrl === p.githubUrl) &&
-      [p.title, ...(p.techStack || [])]
-        .join(" ")
-        .toLowerCase()
-        .includes(text.toLowerCase()),
+  const [extras, add] = useState([]);
+  useEffect(() => {
+    getProjects()
+      .then(({ data }) => {
+        if (Array.isArray(data.data))
+          add(
+            data.data
+              .filter(
+                (p) =>
+                  !gallery.some(
+                    (g) =>
+                      g.title === p.title ||
+                      g.githubUrl === p.githubUrl ||
+                      g.title.split(" ")[0] === p.title.split(" ")[0],
+                  ) && p.githubUrl,
+              )
+              .map((p) => ({
+                ...p,
+                tint: "#baaaff",
+                model: "Graduation cap",
+                label: "Software",
+              })),
+          );
+      })
+      .catch(() => {});
+  }, []);
+  const projects = [...gallery, ...extras];
+  const index = projects[Number(params.get("item")) - 1]
+    ? Number(params.get("item")) - 1
+    : 0;
+  function set(i) {
+    change({ item: i + 1 }, { replace: true });
+  }
+  const current = projects[index];
+  const archive = projects.filter((p) =>
+    [p.title, ...(p.techStack || [])]
+      .join(" ")
+      .toLowerCase()
+      .includes(text.toLowerCase()),
   );
   return (
-    <section className="page-wrap gallery" data-slide={index}>
+    <section className="page-wrap gallery" style={{ "--accent": current.tint }}>
       <header>
         <div>
           <small className="kicker">03 / Projects</small>
           <h1>
-            Selected <em>work.</em>
+            Project <em>gallery.</em>
           </h1>
         </div>
         <div className="arrows">
           <button
             aria-label="Previous project"
-            onClick={() => set((index + 2) % 3)}
+            onClick={() => set((index + projects.length - 1) % projects.length)}
           >
             <FiArrowLeft />
           </button>
-          <span>0{index + 1} / 03</span>
+          <span>
+            {String(index + 1).padStart(2, "0")} / {projects.length}
+          </span>
           <button
             aria-label="Next project"
-            onClick={() => set((index + 1) % 3)}
+            onClick={() => set((index + 1) % projects.length)}
           >
             <FiArrowRight />
           </button>
         </div>
       </header>
       <article className="feature" key={index} aria-live="polite">
-        <ProjectArt index={index} />
+        <ProjectArt project={current} />
         <div>
-          <small className="kicker">
-            {
-              [
-                "AI security · 3rd at TechSavishkar 4.0",
-                "Legal technology",
-                "Healthcare",
-              ][index]
-            }
-          </small>
+          <small className="kicker">{current.label}</small>
           <h2>{current.title.split(" - ")[0]}</h2>
           <p>{current.description}</p>
           <div className="tech-row">
@@ -92,29 +95,27 @@ function ProjectsPage() {
       </article>
       <section className="archive">
         <header>
-          <h2>More projects</h2>
+          <h2>All projects</h2>
           <input
             type="search"
             placeholder="Filter by project or tech"
-            aria-label="Filter more projects"
+            aria-label="Search all projects"
             value={text}
             onChange={(e) => search(e.target.value)}
           />
         </header>
         {archive.map((p) => (
-          <details key={p.title}>
-            <summary>
-              {p.title}
-              <FiPlus />
-            </summary>
-            <p>{p.description}</p>
-            <p>{p.techStack?.join(" · ")}</p>
-            {p.githubUrl && (
-              <a href={p.githubUrl} target="_blank" rel="noreferrer">
-                GitHub <FiGithub />
-              </a>
-            )}
-          </details>
+          <button
+            key={p.title}
+            aria-pressed={p === current}
+            onClick={() => {
+              set(projects.indexOf(p));
+              window.scrollTo(0, 0);
+            }}
+          >
+            {p.title}
+            <FiPlus />
+          </button>
         ))}
         {!archive.length && <p>No matching projects.</p>}
       </section>

@@ -8,11 +8,8 @@ import {
   FiMail,
   FiArrowRight,
 } from "react-icons/fi";
-import { INITIAL_PROJECTS } from "../data/projectsData";
-
-const picks = ["Bastion", "NyayAI", "MediReminder"]
-  .map((name) => INITIAL_PROJECTS.find((p) => p.title.startsWith(name)))
-  .filter(Boolean);
+import { gallery } from "../data/gallery";
+const picks = gallery.slice(0, 3);
 
 export default function HomePage() {
   return (
@@ -42,7 +39,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <Workstation projects={picks} />
+        <Workstation projects={gallery} />
         <div className="baseline">
           <div className="networks">
             <a

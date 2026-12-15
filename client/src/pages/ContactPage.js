@@ -1,3 +1,6 @@
+import "./contact.css";
+import { FiGithub, FiLinkedin, FiArrowUpRight } from "react-icons/fi";
+import initial from "../data/portfolio.json";
 import { useCallback, useEffect, useState } from "react";
 
 import { FiCheck } from "react-icons/fi";
@@ -7,7 +10,7 @@ const initialForm = {
   name: "",
   email: "",
   mobile: "",
-  message: ""
+  message: "",
 };
 
 function ContactPage() {
@@ -63,8 +66,7 @@ function ContactPage() {
     setErrors((prev) => ({ ...prev, [name]: "" }));
   }, []);
 
-
-  const handleSubmit = useCallback(async (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     setServerMessage("");
     setSubmitState("idle");
@@ -88,99 +90,136 @@ function ContactPage() {
       if (apiErrors?.length) {
         setServerMessage(apiErrors[0].msg);
       } else {
-        setServerMessage("Unable to submit details right now. Please try later.");
+        setServerMessage(
+          "Unable to submit details right now. Please try later.",
+        );
       }
       setSubmitState("error");
     } finally {
       setSubmitting(false);
     }
-  }, [formData, validateForm]);
-
+  };
 
   return (
-    <section className="page-wrap">
-      <div className="contact-layout card-surface">
-        <div className="contact-panel">
-          <h2>Let&apos;s build something valuable.</h2>
-          <p className="muted-text">
-            Share your requirements and I&apos;ll respond with a clear execution roadmap.
-          </p>
-          <div className="contact-orb" />
+    <section className="page-wrap mailbox">
+      <div>
+        <small className="kicker">05 / Contact</small>
+        <h1>
+          Let’s <em>talk.</em>
+        </h1>
+        <div className="envelope" aria-hidden="true">
+          <div>
+            <strong>To Manoj</strong>
+            <span>✳</span>
+          </div>
         </div>
-        <form
-          className={`contact-form ${submitState === "error" ? "form-error" : ""}`}
-          onSubmit={handleSubmit}
-          noValidate
-        >
-          <div className="field">
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder=" "
-            />
-            <label>Name</label>
-            {errors.name && <small className="field-error">{errors.name}</small>}
-          </div>
-
-          <div className="field">
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder=" "
-            />
-            <label>Email</label>
-            {errors.email && <small className="field-error">{errors.email}</small>}
-          </div>
-
-          <div className="field">
-            <input
-              type="text"
-              name="mobile"
-              maxLength={10}
-              value={formData.mobile}
-              onChange={handleChange}
-              placeholder=" "
-            />
-            <label>Mobile</label>
-            {errors.mobile && <small className="field-error">{errors.mobile}</small>}
-          </div>
-
-          <div className="field">
-            <textarea
-              name="message"
-              rows="5"
-              value={formData.message}
-              onChange={handleChange}
-              placeholder=" "
-            />
-            <label>Message</label>
-            {errors.message && <small className="field-error">{errors.message}</small>}
-          </div>
-
-          <button className="btn primary submit-btn" type="submit" disabled={submitting}>
-            {submitting ? "Sending..." : submitState === "success" ? "Sent" : "Send Message"}
-          </button>
-
-          {showSuccessPulse && (
-            <div className="success-pulse" role="status" aria-live="polite">
-              <span className="success-check" aria-hidden="true">
-                <FiCheck />
-              </span>
-              <strong>Message sent</strong>
-            </div>
-          )}
-
-          {serverMessage && (
-            <p className={`form-message ${submitState === "success" ? "success" : "error"}`}>
-              {serverMessage}
-            </p>
-          )}
-        </form>
+        <a href={"mailto:" + initial.profile.email}>
+          {initial.profile.email} <FiArrowUpRight />
+        </a>
+        <p>
+          <a href="https://github.com/dullamanojreddy">
+            <FiGithub /> GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/manojreddy-dulla">
+            <FiLinkedin /> LinkedIn
+          </a>
+        </p>
       </div>
+      <form
+        data-draft={submitting || Object.values(formData).some(Boolean)}
+        className={`contact-form ${submitState === "error" ? "form-error" : ""}`}
+        onSubmit={handleSubmit}
+        noValidate
+      >
+        <div className="field">
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder=" "
+          />
+          <label htmlFor="name">Name</label>
+          {errors.name && <small className="field-error">{errors.name}</small>}
+        </div>
+
+        <div className="field">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder=" "
+          />
+          <label htmlFor="email">Email</label>
+          {errors.email && (
+            <small className="field-error">{errors.email}</small>
+          )}
+        </div>
+
+        <div className="field">
+          <input
+            type="text"
+            inputMode="numeric"
+            id="mobile"
+            name="mobile"
+            maxLength={10}
+            value={formData.mobile}
+            onChange={handleChange}
+            placeholder=" "
+          />
+          <label htmlFor="mobile">Mobile</label>
+          {errors.mobile && (
+            <small className="field-error">{errors.mobile}</small>
+          )}
+        </div>
+
+        <div className="field">
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            value={formData.message}
+            onChange={handleChange}
+            placeholder=" "
+          />
+          <label htmlFor="message">Message</label>
+          {errors.message && (
+            <small className="field-error">{errors.message}</small>
+          )}
+        </div>
+
+        <button
+          className="btn primary submit-btn"
+          type="submit"
+          disabled={submitting}
+        >
+          {submitting
+            ? "Sending..."
+            : submitState === "success"
+              ? "Sent"
+              : "Send Message"}
+        </button>
+
+        {showSuccessPulse && (
+          <div className="success-pulse" role="status" aria-live="polite">
+            <span className="success-check" aria-hidden="true">
+              <FiCheck />
+            </span>
+            <strong>Message sent</strong>
+          </div>
+        )}
+
+        {serverMessage && (
+          <p
+            className={`form-message ${submitState === "success" ? "success" : "error"}`}
+          >
+            {serverMessage}
+          </p>
+        )}
+      </form>
     </section>
   );
 }

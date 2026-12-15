@@ -1,3 +1,5 @@
+import TiltButton from "./TiltButton";
+import { Link } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 export default function Workstation({ projects }) {
@@ -32,6 +34,7 @@ export default function Workstation({ projects }) {
   return (
     <div className="art">
       <div className="artboard">
+        {live && <TiltButton view={device} />}
         <i className="spark" />
         <i className="spark small" />
         <canvas
@@ -59,9 +62,9 @@ export default function Workstation({ projects }) {
         </button>
         <span aria-live="polite">
           {project ? (
-            <a href={project.githubUrl} target="_blank" rel="noreferrer">
+            <Link to={"/projects?item=" + index}>
               {project.title.split(" - ")[0]} <FiArrowUpRight />
-            </a>
+            </Link>
           ) : live ? (
             "Drag to rotate · Tap to explore"
           ) : (
