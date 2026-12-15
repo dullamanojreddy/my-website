@@ -42,7 +42,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font: italic clamp(22px, 2.1vw, 34px) Georgia;
+  font: italic 520 clamp(16px, 2.1vw, 34px) var(--signature);
   padding-top: 3%;
 }
 .bio figcaption span {
@@ -68,7 +68,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font: 550 21px var(--font-head);
+  text-align: left;
+  font: 550 clamp(17px, 1.7vw, 21px) var(--font-head);
   cursor: pointer;
 }
 .chapters button span {

@@ -1,5 +1,11 @@
 import { useState, useEffect } from "react";
-import { FiArrowUpRight, FiAward, FiCode, FiBookOpen } from "react-icons/fi";
+import {
+  FiArrowUpRight,
+  FiAward,
+  FiCpu,
+  FiCode,
+  FiBookOpen,
+} from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { getProfile } from "../services/api";
 import initial from "../data/portfolio.json";
@@ -8,7 +14,7 @@ import "./about.css";
 const chapters = [
   [
     FiAward,
-    "Hackathons",
+    "Hackathon distinctions",
     <ul className="awards">
       <li>
         <b>1st · GenAI Forge 2026</b>Bhoomitra, an AI and IoT project for
@@ -29,14 +35,19 @@ const chapters = [
     </ul>,
   ],
   [
+    FiCpu,
+    "Applied AI research",
+    "I collaborated on ClarifEye, a research prototype for diabetic retinopathy screening. My work connected a React dashboard to a FastAPI service so users could examine a retinal image alongside the model’s classification and a heatmap of the regions that influenced it.",
+  ],
+  [
     FiCode,
-    "Problem solving",
-    "I’ve solved 300+ data structures and algorithms problems. I also like working through practical questions, like how to keep medication reminders on schedule across time zones.",
+    "Engineering approach",
+    "Solving more than 300 problems in data structures and algorithms has shaped how I approach software design. I start with the edge cases. For MediReminder, that meant preserving each patient’s local schedule while storing reminders in UTC and reconciling replies from WhatsApp.",
   ],
   [
     FiBookOpen,
     "Education",
-    "I’m pursuing a B.E. in Information Technology at Vasavi College of Engineering in Hyderabad, with graduation expected in 2028. My CGPA was 8.64/10 in July 2026. Before that, I studied at Narayana Junior College, where I scored 94.5%.",
+    "I expect to graduate in 2028 with a B.E. in Information Technology from Vasavi College of Engineering, Hyderabad. As of July 2026, my cumulative GPA was 8.64/10. I completed my higher secondary education at Narayana Junior College with 94.5%.",
   ],
 ];
 export default function AboutPage() {
@@ -66,10 +77,16 @@ export default function AboutPage() {
           Hi, I’m <em>Manoj.</em>
         </h1>
         <p>
-          I’m an IT student at Vasavi College of Engineering in Hyderabad. I
-          build full-stack applications and AI tools, from a dashboard that
-          flags suspicious prompts to a reminder service that turns WhatsApp
-          replies into updates for caregivers.
+          I’m Dulla Manoj Reddy, a full-stack developer studying Information
+          Technology at Vasavi College of Engineering in Hyderabad. My work
+          spans applied AI, software security and healthcare.
+        </p>
+        <p>
+          I’m particularly interested in what happens after a system makes a
+          decision. In Bastion, I built a dashboard that lets developers examine
+          prompts flagged by a language model’s security layer. In MediReminder,
+          a patient’s WhatsApp reply updates the medication history a caregiver
+          sees.
         </p>
         <div className="chapters">
           {chapters.map(([Icon, label, copy], i) => (

@@ -138,15 +138,15 @@ body {
   margin-left: 5px;
 }
 .intro h1 {
-  font: 760 min(7.55vw, 12vh, 118px)/1 var(--display);
-  letter-spacing: -0.067em;
+  font: italic 560 min(7.25vw, 12vh, 114px)/1.12 var(--signature);
+  letter-spacing: -0.05em;
   margin: 26px 0 24px -0.055em;
 }
 .intro h1 span {
   background: linear-gradient(115deg, #e4d5ff, #b191ff 55%, #9676ff);
   color: transparent;
   background-clip: text;
-  font: italic 560 1.38em/1.1 var(--signature);
+  font-size: 1.32em;
   padding: 0 0.1em 0.15em 0;
 }
 .intro h2 {
@@ -702,9 +702,6 @@ body {
 }
 .nav-wrap .nav-link {
   font-size: 15px;
-}
-.intro h1 {
-  letter-spacing: -0.058em;
 }
 
 .page-wrap .tech-row span {
