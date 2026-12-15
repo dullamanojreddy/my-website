@@ -1,5 +1,5 @@
 import ProjectArt from "../components/ProjectArt";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./projects.css";
 import { FiGithub, FiArrowRight, FiArrowLeft, FiPlus } from "react-icons/fi";
 
@@ -18,6 +18,10 @@ function ProjectsPage() {
     change({ item: i + 1 }, { replace: true });
   }
   const current = projects[index];
+  useEffect(() => {
+    document.title =
+      current.title.split(" - ")[0] + " · 3D Gallery · Manoj Reddy";
+  }, [current]);
   const archive = projects.filter((p) =>
     [p.title, ...(p.techStack || [])]
       .join(" ")

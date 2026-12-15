@@ -1,9 +1,8 @@
 import "./contact.css";
-import { FiGithub, FiLinkedin, FiArrowUpRight } from "react-icons/fi";
-import initial from "../data/portfolio.json";
+import ContactShortcuts from "../components/ContactShortcuts";
 import { useCallback, useEffect, useState } from "react";
 
-import { FiCheck } from "react-icons/fi";
+import { FiCheck, FiArrowUpRight, FiTerminal } from "react-icons/fi";
 import { submitContact } from "../services/api";
 
 const initialForm = {
@@ -101,39 +100,21 @@ function ContactPage() {
   };
 
   return (
-    <section className="page-wrap mailbox">
-      <div>
-        <small className="kicker">05 / Contact</small>
-        <h1>
-          Let’s <em>talk.</em>
-        </h1>
-        <div className="envelope" aria-hidden="true">
-          <div>
-            <strong>To Manoj</strong>
-            <span>✳</span>
-          </div>
-        </div>
-        <a href={"mailto:" + initial.profile.email}>
-          {initial.profile.email} <FiArrowUpRight />
-        </a>
-        <p>
-          <a href="https://github.com/dullamanojreddy">
-            <FiGithub /> GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/manojreddy-dulla">
-            <FiLinkedin /> LinkedIn
-          </a>
-        </p>
-      </div>
+    <section className="page-wrap contact-studio">
+      <ContactShortcuts />
       <form
         data-draft={submitting || Object.values(formData).some(Boolean)}
         className={`contact-form ${submitState === "error" ? "form-error" : ""}`}
         onSubmit={handleSubmit}
         noValidate
       >
+        <header>
+          <FiTerminal aria-hidden="true" /> New message
+        </header>
         <div className="field">
           <input
             type="text"
+            autoComplete="name"
             id="name"
             name="name"
             value={formData.name}
@@ -147,6 +128,7 @@ function ContactPage() {
         <div className="field">
           <input
             type="email"
+            autoComplete="email"
             id="email"
             name="email"
             value={formData.email}
@@ -163,6 +145,7 @@ function ContactPage() {
           <input
             type="text"
             inputMode="numeric"
+            autoComplete="tel-national"
             id="mobile"
             name="mobile"
             maxLength={10}
@@ -170,7 +153,7 @@ function ContactPage() {
             onChange={handleChange}
             placeholder=" "
           />
-          <label htmlFor="mobile">Mobile</label>
+          <label htmlFor="mobile">Mobile (10 digits)</label>
           {errors.mobile && (
             <small className="field-error">{errors.mobile}</small>
           )}
@@ -200,7 +183,8 @@ function ContactPage() {
             ? "Sending..."
             : submitState === "success"
               ? "Sent"
-              : "Send Message"}
+              : "Send message"}
+          <FiArrowUpRight aria-hidden="true" />
         </button>
 
         {showSuccessPulse && (
