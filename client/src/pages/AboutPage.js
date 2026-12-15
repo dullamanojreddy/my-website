@@ -37,7 +37,7 @@ const chapters = [
   [
     FiCpu,
     "Applied AI research",
-    "I collaborated on ClarifEye, a research prototype for diabetic retinopathy screening. My work connected a React dashboard to a FastAPI service so users could examine a retinal image alongside the model’s classification and a heatmap of the regions that influenced it.",
+    "I led the machine learning work on ClarifEye, a research prototype for diabetic retinopathy screening. I cleaned the retinal image dataset, trained the classification model and integrated it into the application through FastAPI. The React dashboard displays each prediction alongside a heatmap highlighting the regions of the image that influenced it.",
   ],
   [
     FiCode,
