@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { to: "/skills", label: "Skills" },
   { to: "/projects", label: "Projects" },
   { to: "/certifications", label: "Certifications" },
-  { to: "/contact", label: "Contact" }
+  { to: "/contact", label: "Contact" },
 ];
 
 function Navbar() {
@@ -79,11 +79,20 @@ function Navbar() {
             aria-label="Close navigation"
             onClick={closeMenus}
           />
-          <div className="mobile-nav-panel show" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div
+            className="mobile-nav-panel show"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+          >
             <ul className="nav-list nav-list-mobile">
               {NAV_ITEMS.map((item) => (
                 <li key={item.to}>
-                  <NavLink to={item.to} className={navClassName} onClick={closeMenus}>
+                  <NavLink
+                    to={item.to}
+                    className={navClassName}
+                    onClick={closeMenus}
+                  >
                     {item.label}
                   </NavLink>
                 </li>
@@ -91,7 +100,7 @@ function Navbar() {
             </ul>
           </div>
         </>,
-        document.body
+        document.body,
       )
     : null;
 
@@ -99,22 +108,41 @@ function Navbar() {
     <header className={`site-header ${isHidden ? "hidden" : ""}`}>
       <nav className="nav-wrap">
         <NavLink to="/" className="brand" onClick={closeMenus}>
-          <span className="brand-dot" />
+          <svg
+            width="37"
+            height="34"
+            viewBox="0 0 40 34"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 29 12 5l7 15L28 5l10 24H30l-4-10-7 12-7-12-4 10Z"
+              fill="#ba9aff"
+            />
+          </svg>
           Dulla Manoj Reddy
         </NavLink>
 
         <ul className="nav-list nav-list-desktop">
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.slice(0, -1).map((item) => (
             <li key={item.to}>
-              <NavLink to={item.to} className={navClassName} onClick={closeMenus}>
+              <NavLink
+                to={item.to}
+                className={navClassName}
+                onClick={closeMenus}
+              >
                 {item.label}
               </NavLink>
             </li>
           ))}
         </ul>
 
+        <NavLink className="talk" to="/contact">
+          Let&apos;s talk <span aria-hidden="true">↗</span>
+        </NavLink>
         <button
           className="menu-toggle"
+          aria-expanded={isOpen}
           aria-label="Toggle navigation"
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
@@ -128,4 +156,3 @@ function Navbar() {
 }
 
 export default memo(Navbar);
-

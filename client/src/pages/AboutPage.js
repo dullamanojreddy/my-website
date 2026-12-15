@@ -1,93 +1,78 @@
-import { useEffect, useState } from "react";
-import LoadingSpinner from "../components/LoadingSpinner";
-import { getProfile, getProjects, getSkills } from "../services/api";
-import { INITIAL_PROJECTS } from "../data/projectsData";
+import { useState, useEffect } from "react";
+import { FiArrowUpRight, FiAward, FiCode, FiBookOpen } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { getProfile } from "../services/api";
+import initial from "../data/portfolio.json";
+import "./about.css";
 
-function AboutPage() {
-  const [profile, setProfile] = useState(null);
-  const [projects, setProjects] = useState(INITIAL_PROJECTS);
-  const [skills, setSkills] = useState([]);
-  const [loading, setLoading] = useState(true);
-
+const chapters = [
+  [
+    FiAward,
+    "Hackathons",
+    "Bhoomitra took first place at GenAI Forge 2026. We combined machine learning with IoT for plant detection. Bastion, my LLM security project, placed third at TechSavishkar 4.0.",
+  ],
+  [
+    FiCode,
+    "Problem solving",
+    "I’ve solved 300+ data structures and algorithms problems. I also like working through practical questions, like how to keep medication reminders on schedule across time zones.",
+  ],
+  [
+    FiBookOpen,
+    "Education",
+    "I started my B.E. in Information Technology at Vasavi College of Engineering in 2024. My CGPA is 8.64/10. Before that, I studied at Narayana Junior College, where I scored 94.5%.",
+  ],
+];
+export default function AboutPage() {
+  const [name, setName] = useState(initial.profile.name);
+  const [chapter, setChapter] = useState(0);
   useEffect(() => {
-    const loadProfile = async () => {
-      try {
-        const [profileResponse, projectResponse, skillResponse] = await Promise.all([
-          getProfile(),
-          getProjects(),
-          getSkills()
-        ]);
-
-        setProfile(profileResponse.data.data);
-        if (projectResponse.data?.data && projectResponse.data.data.length > 0) {
-          setProjects(projectResponse.data.data);
-        }
-        if (skillResponse.data?.data) {
-          setSkills(skillResponse.data.data);
-        }
-      } catch {
-        // Keep rendering gracefully if the API is temporarily unavailable.
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadProfile();
+    getProfile()
+      .then((r) => {
+        if (r.data.data?.name) setName(r.data.data.name);
+      })
+      .catch(() => {});
   }, []);
-
-
-  if (loading) {
-    return <LoadingSpinner label="Loading profile..." />;
-  }
-
-  const highlights = [
-    { label: "Projects", value: `${projects.length}+` },
-    { label: "Core Skills", value: `${skills.length}+` },
-    { label: "Focus", value: "MERN + UX" }
-  ];
-
   return (
-    <section className="page-wrap">
-      <div className="about-grid card-surface">
-        <div className="profile-card">
-          <img
-            src="/assets/myimage2.jpeg"
-            alt={profile?.name}
-            className="round-profile"
-          />
-          <h2>{profile?.name}</h2>
-          <p>{profile?.role}</p>
-          <a href={`mailto:${profile?.email}`} className="profile-link">
-            {profile?.email}
-          </a>
-          <p>{profile?.mobile}</p>
-          <div className="stats-grid">
-            {highlights.map((item) => (
-              <article key={item.label}>
-                <strong>{item.value}</strong>
-                <span>{item.label}</span>
-              </article>
-            ))}
-          </div>
+    <section className="page-wrap bio">
+      <figure>
+        <img
+          src={process.env.PUBLIC_URL + "/assets/myimage2.jpeg"}
+          alt={name}
+        />
+        <figcaption>
+          {name} <span>✳</span>
+        </figcaption>
+      </figure>
+      <div>
+        <small className="kicker">01 / About me</small>
+        <h1>
+          Hi, I’m <em>Manoj.</em>
+        </h1>
+        <p>
+          I study IT at Vasavi College of Engineering. I like building apps
+          around real questions. Can you catch a risky prompt before it reaches
+          an AI model? Can a caregiver check a medication schedule with a
+          WhatsApp reply?
+        </p>
+        <div className="chapters">
+          {chapters.map(([Icon, label, copy], i) => (
+            <div key={label}>
+              <button
+                aria-expanded={chapter === i}
+                onClick={() => setChapter(i === chapter ? -1 : i)}
+              >
+                <Icon />
+                {label}
+                <span>{i === chapter ? "−" : "+"}</span>
+              </button>
+              {chapter === i && <p>{copy}</p>}
+            </div>
+          ))}
         </div>
-        <div className="story-content">
-          <h2>About Me</h2>
-          <p className="muted-text">
-            I build reliable experiences with clean architecture and thoughtful user
-            interactions.
-          </p>
-          <div className="story-timeline">
-            {profile?.about?.map((line, index) => (
-              <article key={line} className="timeline-item">
-                <span className="timeline-dot">{index + 1}</span>
-                <p>{line}</p>
-              </article>
-            ))}
-          </div>
-        </div>
+        <Link to="/projects">
+          Explore my work <FiArrowUpRight />
+        </Link>
       </div>
     </section>
   );
 }
-
-export default AboutPage;

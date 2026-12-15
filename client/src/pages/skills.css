@@ -1,0 +1,149 @@
+.kit {
+  --accent: #85efc3;
+}
+.kit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.kit-head input {
+  font: inherit;
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  padding: 15px 20px;
+  background: #ffffff08;
+  width: min(300px, 100%);
+}
+.console {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  gap: 5%;
+  margin: 26px 0;
+  align-items: start;
+}
+.console nav {
+  display: grid;
+}
+.console nav button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: #b5b0c2;
+  font: 500 clamp(16px, 1.38vw, 21px) var(--font-head);
+  padding: 22px 0;
+  cursor: pointer;
+}
+.console nav button.active,
+.console nav button:hover {
+  color: var(--accent);
+}
+.console nav small {
+  font: 13px monospace;
+}
+.keys {
+  background: linear-gradient(150deg, #312e40, #16141f);
+  border-radius: 26px;
+  border: 1px solid #5f586e;
+  padding: clamp(14px, 2vw, 32px);
+  box-shadow:
+    0 9px #0b0913,
+    0 10px #474451,
+    0 26px 46px #0006;
+  transform: perspective(1200px) rotateX(4deg);
+  transform-origin: top;
+}
+.keys output {
+  display: block;
+  background: #121f21;
+  box-shadow: inset 0 4px 10px #0006;
+  border: 1px solid #454357;
+  border-radius: 14px;
+  padding: 18px;
+  color: var(--accent);
+  font: 600 clamp(16px, 1.5vw, 24px) monospace;
+  overflow-wrap: anywhere;
+}
+.keys output small {
+  display: block;
+  color: #aed3c4;
+  font: 14px/1.5 var(--font-body);
+  margin-top: 6px;
+}
+.keygrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px 10px;
+  margin: 22px 0 6px;
+}
+.keygrid button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px 4px;
+  border-radius: 11px;
+  background: linear-gradient(#49445b, #343043);
+  border: 1px solid #686078;
+  color: white;
+  font: 600 13px var(--font-body);
+  box-shadow:
+    0 5px #24212e,
+    0 7px #100d19;
+  transition: 0.17s;
+  cursor: pointer;
+  min-height: 68px;
+  overflow-wrap: anywhere;
+}
+.keygrid b {
+  font: 600 20px var(--font-head);
+  letter-spacing: -0.05em;
+  color: #ccafff;
+}
+.keygrid button:hover,
+.keygrid button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #141822;
+  transform: translateY(4px);
+  box-shadow: 0 2px #287955;
+}
+.keygrid button:is(:hover, [aria-pressed="true"]) b {
+  color: inherit;
+}
+@media (max-width: 960px) {
+  .console {
+    display: block;
+    margin: 0;
+  }
+  .console nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    margin-bottom: 22px;
+  }
+  .console nav button {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+  .console nav small {
+    display: none;
+  }
+  .keys {
+    transform: none;
+  }
+}
+@media (max-width: 650px) {
+  .keygrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 7px;
+  }
+  .keygrid button {
+    font-size: 12px;
+  }
+}
