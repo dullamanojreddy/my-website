@@ -1,4 +1,4 @@
-import Sculpture from "../components/SculptureView";
+import Workstation from "../components/WorkstationView";
 import { Link } from "react-router-dom";
 import {
   FiArrowUpRight,
@@ -10,7 +10,7 @@ import {
 } from "react-icons/fi";
 import { INITIAL_PROJECTS } from "../data/projectsData";
 
-const picks = ["Bastion", "Distributed URL Shortener", "Binary Bounty"]
+const picks = ["Bastion", "NyayAI", "MediReminder"]
   .map((name) => INITIAL_PROJECTS.find((p) => p.title.startsWith(name)))
   .filter(Boolean);
 
@@ -30,8 +30,8 @@ export default function HomePage() {
           </h1>
           <h2>Full Stack Developer</h2>
           <p>
-            I build web apps with the MERN stack, from the APIs behind them to
-            the interfaces people use.
+            I build tools for AI security, courtroom simulation and medication
+            reminders.
           </p>
           <div className="actions">
             <Link to="/projects">
@@ -42,7 +42,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <Sculpture />
+        <Workstation projects={picks} />
         <div className="baseline">
           <div className="networks">
             <a
@@ -67,15 +67,12 @@ export default function HomePage() {
           </div>
           <button
             onClick={() =>
-              document
-                .querySelector(".worklist")
-                .scrollIntoView({
-                  behavior: window.matchMedia(
-                    "(prefers-reduced-motion: reduce)",
-                  ).matches
-                    ? "instant"
-                    : "smooth",
-                })
+              document.querySelector(".worklist").scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                  .matches
+                  ? "instant"
+                  : "smooth",
+              })
             }
           >
             Scroll to explore <FiArrowDown />
