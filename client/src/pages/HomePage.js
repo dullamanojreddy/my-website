@@ -1,3 +1,4 @@
+import HomeIntro from "../components/HomeIntro";
 import Workstation from "../components/WorkstationView";
 import { Link } from "react-router-dom";
 import {
@@ -21,7 +22,7 @@ export default function HomePage() {
             Available for work
           </div>
           <h1>
-            Manoj
+            Dulla Manoj
             <br />
             <span>Reddy.</span>
           </h1>
@@ -62,6 +63,7 @@ export default function HomePage() {
               <FiMail />
             </a>
           </div>
+          <HomeIntro />
           <button
             onClick={() =>
               document.querySelector(".worklist").scrollIntoView({
