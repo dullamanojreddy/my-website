@@ -24,7 +24,10 @@ export default function HomePage() {
           <h1>
             Dulla Manoj
             <br />
-            <span>Reddy.</span>
+            <span>
+              Reddy
+              <HomeIntro />
+            </span>
           </h1>
           <h2>Full Stack Developer</h2>
           <p>
@@ -63,7 +66,6 @@ export default function HomePage() {
               <FiMail />
             </a>
           </div>
-          <HomeIntro />
           <button
             aria-label="Scroll to selected work"
             onClick={() =>

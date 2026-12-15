@@ -1,6 +1,7 @@
+import { createPortal } from "react-dom";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { FiArrowRight, FiMessageSquare } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 import "./homeIntro.css";
 
 const quotes = [
@@ -80,44 +81,47 @@ export default function HomeIntro() {
   return (
     <>
       <button className="quote-next" aria-label="Next quote" onClick={replay}>
-        <FiMessageSquare aria-hidden="true" />
+        .
       </button>
-      <dialog
-        ref={dialog}
-        className="home-intro"
-        aria-labelledby="opening-line"
-        style={{ "--duration": duration + "ms" }}
-        onClick={() => dialog.current.close()}
-      >
-        <div className="opening-stage" key={run}>
-          <div className="opening-mark" aria-hidden="true">
-            <svg
-              viewBox="0 0 84 76"
-              width="84"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="4"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            >
-              <rect x="6" y="5" width="72" height="52" rx="9" />
-              <path d="M33 58v10m18-10v10M24 69h36" />
-              <path className="prompt-chevron" d="m26 21 10 10-10 10" />
-              <path className="prompt-caret" d="M44 41h14" />
-            </svg>
+      {createPortal(
+        <dialog
+          ref={dialog}
+          className="home-intro"
+          aria-labelledby="opening-line"
+          style={{ "--duration": duration + "ms" }}
+          onClick={() => dialog.current.close()}
+        >
+          <div className="opening-stage" key={run}>
+            <div className="opening-mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 84 76"
+                width="84"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="4"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              >
+                <rect x="6" y="5" width="72" height="52" rx="9" />
+                <path d="M33 58v10m18-10v10M24 69h36" />
+                <path className="prompt-chevron" d="m26 21 10 10-10 10" />
+                <path className="prompt-caret" d="M44 41h14" />
+              </svg>
+            </div>
+            <div className="opening-label">
+              Dulla Manoj Reddy <span>/</span> Developer notes
+            </div>
+            <blockquote id="opening-line">
+              {quotes[index][0]} <em>{quotes[index][1]}</em>
+            </blockquote>
+            <div className="opening-progress" aria-hidden="true" />
+            <button className="intro-skip" type="button">
+              Skip intro <FiArrowRight />
+            </button>
           </div>
-          <div className="opening-label">
-            Dulla Manoj Reddy <span>/</span> Developer notes
-          </div>
-          <blockquote id="opening-line">
-            {quotes[index][0]} <em>{quotes[index][1]}</em>
-          </blockquote>
-          <div className="opening-progress" aria-hidden="true" />
-          <button className="intro-skip" type="button">
-            Skip intro <FiArrowRight />
-          </button>
-        </div>
-      </dialog>
+        </dialog>,
+        document.body,
+      )}
     </>
   );
 }

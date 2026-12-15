@@ -1,17 +1,23 @@
-.baseline .quote-next {
-  color: var(--lav);
-  font-size: 12px;
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 650;
-  padding: 10px;
-  justify-content: center;
+.intro .quote-next {
+  font: inherit;
+  letter-spacing: inherit;
+  color: #a389ff;
+  padding: 0;
+  position: relative;
 }
-.quote-next svg {
-  transition: transform 0.2s;
+.intro .quote-next:after {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
-.quote-next:hover svg {
-  transform: translateX(4px);
+.home-intro .intro-skip {
+  cursor: pointer;
+  color: white;
+  background: #ffffff08;
 }
 html:has(.home-intro[open]) {
   overflow: hidden;
@@ -143,12 +149,6 @@ html:has(.home-intro[open]) {
   }
 }
 @media (max-width: 740px) {
-  .baseline .quote-next {
-    font-size: 12px;
-    padding: 4px;
-    gap: 4px;
-  }
-
   .baseline .networks {
     gap: 12px;
   }
