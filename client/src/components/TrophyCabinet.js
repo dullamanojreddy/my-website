@@ -33,7 +33,7 @@ export default function TrophyCabinet() {
   const [place, event, project, description] = awards[selected];
   return (
     <section className="trophy-cabinet" aria-labelledby="trophy-heading">
-      <h2 id="trophy-heading">Trophy cabinet</h2>
+      <h2 id="trophy-heading">Hackathon highlights</h2>
       <div className="trophy-shelf">
         {awards.map(([rank, competition, name], index) => (
           <button
