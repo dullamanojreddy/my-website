@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { FiArrowUpRight, FiCpu, FiCode, FiBookOpen } from "react-icons/fi";
+import { FiArrowUpRight, FiBookOpen } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { getProfile } from "../services/api";
 import initial from "../data/portfolio.json";
@@ -7,16 +7,6 @@ import TrophyCabinet from "../components/TrophyCabinet";
 import "./about.css";
 
 const chapters = [
-  [
-    FiCpu,
-    "Applied AI research",
-    "I led the machine learning work on ClarifEye, a research prototype for diabetic retinopathy screening. I cleaned the retinal image dataset, trained the classification model and integrated it into the application through FastAPI. The React dashboard displays each prediction alongside a heatmap highlighting the regions of the image that influenced it.",
-  ],
-  [
-    FiCode,
-    "Engineering approach",
-    "Solving more than 300 problems in data structures and algorithms has shaped how I approach software design. I start with the edge cases. For MediReminder, that meant preserving each patient’s local schedule while storing reminders in UTC and reconciling replies from WhatsApp.",
-  ],
   [
     FiBookOpen,
     "Education",
