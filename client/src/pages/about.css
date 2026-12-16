@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 40% 1fr;
   align-items: center;
-  gap: 9%;
+  gap: clamp(30px, 5vw, 74px) 9%;
   padding: 4vh 0;
   --accent: #ffa899;
 }
@@ -54,37 +54,39 @@
   color: #d6cfdd;
   font-size: clamp(16px, 1.27vw, 20px);
 }
-.chapters {
-  margin: 28px 0;
-  border-bottom: 1px solid var(--line);
+.bio-details {
+  grid-column: 1 / -1;
+  margin-top: clamp(14px, 5vw, 70px);
 }
-.chapters button {
-  background: none;
-  color: inherit;
-  border: 0;
+.bio-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: clamp(14px, 4vw, 48px);
+  padding: clamp(24px, 4vw, 54px) 0;
   border-top: 1px solid var(--line);
-  width: 100%;
-  padding: 16px 0;
+}
+.bio-detail h2 {
   display: flex;
   align-items: center;
-  gap: 14px;
-  text-align: left;
-  font: 550 clamp(17px, 1.7vw, 21px) var(--font-head);
-  cursor: pointer;
+  gap: 12px;
+  margin: 0;
+  color: var(--accent);
+  font: 650 clamp(24px, 3vw, 42px)/1.1 var(--display);
 }
-.chapters button span {
-  margin-left: auto;
+.bio-detail h2 svg {
+  flex: none;
+  width: 0.8em;
 }
-.chapters button[aria-expanded="true"],
+.bio-detail p {
+  margin: 0;
+}
+@media (max-width: 680px) {
+  .bio-detail {
+    grid-template-columns: 1fr;
+  }
+}
 .bio a {
   color: var(--accent);
-}
-.chapter-copy {
-  color: #d6cfdd;
-  line-height: 1.6;
-  margin: 0 0 20px;
-  font-size: 16px;
-  animation: route-enter 0.5s;
 }
 .bio a {
   display: inline-flex;

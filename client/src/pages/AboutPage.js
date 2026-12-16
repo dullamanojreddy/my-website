@@ -25,7 +25,6 @@ const chapters = [
 ];
 export default function AboutPage() {
   const [name, setName] = useState(initial.profile.name);
-  const [chapter, setChapter] = useState(-1);
   useEffect(() => {
     getProfile()
       .then((r) => {
@@ -47,7 +46,7 @@ export default function AboutPage() {
       <div>
         <small className="kicker">01 / About me</small>
         <h1>
-          A closer look at <em>my work.</em>
+          Hi, I’m <em>Manoj.</em>
         </h1>
         <p>
           I’m Dulla Manoj Reddy, a full-stack developer studying Information
@@ -61,24 +60,20 @@ export default function AboutPage() {
           a patient’s WhatsApp reply updates the medication history a caregiver
           sees.
         </p>
-        <div className="chapters">
-          {chapters.map(([Icon, label, copy], i) => (
-            <div key={label}>
-              <button
-                aria-expanded={chapter === i}
-                onClick={() => setChapter(i === chapter ? -1 : i)}
-              >
-                <Icon />
-                {label}
-                <span>{i === chapter ? "−" : "+"}</span>
-              </button>
-              {chapter === i && <div className="chapter-copy">{copy}</div>}
-            </div>
-          ))}
-        </div>
         <Link to="/projects">
           Explore my work <FiArrowUpRight />
         </Link>
+      </div>
+      <div className="bio-details">
+        {chapters.map(([Icon, heading, copy]) => (
+          <section className="bio-detail" key={heading}>
+            <h2>
+              <Icon aria-hidden="true" />
+              {heading}
+            </h2>
+            <p>{copy}</p>
+          </section>
+        ))}
       </div>
       <TrophyCabinet />
     </section>
