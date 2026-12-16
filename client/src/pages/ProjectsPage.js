@@ -1,3 +1,4 @@
+import ProjectCaseStudies from "../components/ProjectCaseStudies";
 import ProjectArt from "../components/ProjectArt";
 import { useEffect, useState } from "react";
 import "./projects.css";
@@ -71,6 +72,7 @@ function ProjectsPage() {
           </a>
         </div>
       </article>
+      <ProjectCaseStudies />
       <section className="archive">
         <header>
           <h2>All projects</h2>
