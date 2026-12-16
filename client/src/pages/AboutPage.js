@@ -1,39 +1,12 @@
 import { useState, useEffect } from "react";
-import {
-  FiArrowUpRight,
-  FiAward,
-  FiCpu,
-  FiCode,
-  FiBookOpen,
-} from "react-icons/fi";
+import { FiArrowUpRight, FiCpu, FiCode, FiBookOpen } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { getProfile } from "../services/api";
 import initial from "../data/portfolio.json";
+import TrophyCabinet from "../components/TrophyCabinet";
 import "./about.css";
 
 const chapters = [
-  [
-    FiAward,
-    "Hackathon distinctions",
-    <ul className="awards">
-      <li>
-        <b>1st · GenAI Forge 2026</b>Bhoomitra, an AI and IoT project for
-        precision farming
-      </li>
-      <li>
-        <b>Winner · AgentX National Hackathon</b>Sutra, a multi-agent campus
-        assistant
-      </li>
-      <li>
-        <b>3rd · TechSavishkar 4.0</b>Bastion, a security layer for language
-        models
-      </li>
-      <li>
-        <b>3rd · AI Domain-X Challenge 2026</b>Industrial water leak detection
-        using IoT and AI
-      </li>
-    </ul>,
-  ],
   [
     FiCpu,
     "Applied AI research",
@@ -52,7 +25,7 @@ const chapters = [
 ];
 export default function AboutPage() {
   const [name, setName] = useState(initial.profile.name);
-  const [chapter, setChapter] = useState(0);
+  const [chapter, setChapter] = useState(-1);
   useEffect(() => {
     getProfile()
       .then((r) => {
@@ -74,7 +47,7 @@ export default function AboutPage() {
       <div>
         <small className="kicker">01 / About me</small>
         <h1>
-          Hi, I’m <em>Manoj.</em>
+          A closer look at <em>my work.</em>
         </h1>
         <p>
           I’m Dulla Manoj Reddy, a full-stack developer studying Information
@@ -82,7 +55,7 @@ export default function AboutPage() {
           spans applied AI, software security and healthcare.
         </p>
         <p>
-          I’m particularly interested in what happens after a system makes a
+          I design around what people need to do after a system makes a
           decision. In Bastion, I built a dashboard that lets developers examine
           prompts flagged by a language model’s security layer. In MediReminder,
           a patient’s WhatsApp reply updates the medication history a caregiver
@@ -107,6 +80,7 @@ export default function AboutPage() {
           Explore my work <FiArrowUpRight />
         </Link>
       </div>
+      <TrophyCabinet />
     </section>
   );
 }
