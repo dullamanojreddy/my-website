@@ -265,10 +265,6 @@ p {
   padding: 0.8rem 1rem 3rem;
 }
 
-.route-stage {
-  animation: route-enter var(--duration-slow) var(--ease-standard);
-}
-
 .page-wrap {
   display: grid;
   gap: 1.2rem;

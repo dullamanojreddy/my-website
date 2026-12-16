@@ -1,15 +1,12 @@
-import { Component, lazy, Suspense, useLayoutEffect } from "react";
+import { Component, useLayoutEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import LoadingSpinner from "./components/LoadingSpinner";
-
-// Route-level code splitting — each page loads only when first visited
-const HomePage = lazy(() => import("./pages/HomePage"));
-const AboutPage = lazy(() => import("./pages/AboutPage"));
-const SkillsPage = lazy(() => import("./pages/SkillsPage"));
-const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
-const CertificationsPage = lazy(() => import("./pages/CertificationsPage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import SkillsPage from "./pages/SkillsPage";
+import ProjectsPage from "./pages/ProjectsPage";
+import CertificationsPage from "./pages/CertificationsPage";
+import ContactPage from "./pages/ContactPage";
 
 // Catches lazy-load failures (chunk 404, network drop) so the app never goes blank
 class ErrorBoundary extends Component {
@@ -85,20 +82,15 @@ function App() {
       <main className={location.pathname === "/" ? "landing" : "main-layout"}>
         <section key={location.pathname} className="route-stage">
           <ErrorBoundary>
-            <Suspense fallback={<LoadingSpinner label="Loading..." />}>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/skills" element={<SkillsPage />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route
-                  path="/certifications"
-                  element={<CertificationsPage />}
-                />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </Suspense>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/skills" element={<SkillsPage />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/certifications" element={<CertificationsPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
           </ErrorBoundary>
         </section>
       </main>
