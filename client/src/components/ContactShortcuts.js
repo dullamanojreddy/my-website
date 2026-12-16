@@ -21,7 +21,6 @@ export default function ContactShortcuts() {
   }
   return (
     <div className="contact-intro">
-      <small className="kicker">05 / Contact</small>
       <h1>
         Let’s <br />
         build<span>.</span>

@@ -44,7 +44,6 @@ export default function SkillsPage() {
   return (
     <section className="page-wrap kit">
       <header>
-        <small className="kicker">02 / Skills</small>
         <div className="kit-head">
           <h1>
             My <em>toolkit.</em>

@@ -32,7 +32,6 @@ function ProjectsPage() {
     <section className="page-wrap gallery" style={{ "--accent": current.tint }}>
       <header>
         <div>
-          <small className="kicker">03 / Projects</small>
           <h1>
             Project <em>gallery.</em>
           </h1>

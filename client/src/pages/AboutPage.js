@@ -34,7 +34,6 @@ export default function AboutPage() {
         </figcaption>
       </figure>
       <div>
-        <small className="kicker">01 / About me</small>
         <h1>
           Hi, I’m <em>Manoj.</em>
         </h1>

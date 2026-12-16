@@ -70,7 +70,6 @@ function CertificationsPage() {
   return (
     <section className="page-wrap credentials">
       <header>
-        <small className="kicker">04 / Certifications</small>
         <h1>
           My <em>credentials.</em>
         </h1>
